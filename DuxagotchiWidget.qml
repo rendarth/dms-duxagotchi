@@ -21,6 +21,23 @@ PluginComponent {
     return instances ? instances[pluginId] : null
   }
   readonly property bool serviceReady: !!petService && petService.initialized === true
+  readonly property bool needCritical: serviceReady && (
+    petService.mood === "sick"
+    || petService.hunger >= 80
+    || petService.dirt >= 80
+    || petService.boredom >= 80
+  )
+  property bool popoutOpen: false
+
+  onNeedCriticalChanged: {
+    if (needCritical) criticalBurstTimer.restart()
+  }
+
+  Timer {
+    id: criticalBurstTimer
+    interval: 4000
+    repeat: false
+  }
 
   popoutWidth: 420
   popoutHeight: 660
@@ -36,16 +53,16 @@ PluginComponent {
       implicitHeight: root.iconSize
       opacity: root.serviceReady ? 1 : 0.5
 
+      HoverHandler {
+        id: pillHover
+      }
+
       PetSprite {
         anchors.fill: parent
         form: root.serviceReady ? root.petService.form : "egg"
         anim: root.serviceReady ? root.petService.stateAnim : "idle"
-        // An unhappy pet fidgets in the bar to catch the eye.
-        frameMs: root.serviceReady
-          && root.petService.mood !== "happy" && root.petService.mood !== "egg"
-          && root.petService.mood !== "sleeping"
-          ? 350 : 900
-        playing: root.surfaceLive
+        frameMs: root.needCritical ? 350 : 600
+        playing: root.surfaceLive && (pillHover.hovered || root.popoutOpen || criticalBurstTimer.running)
         tint: Theme.widgetTextColor
       }
     }
@@ -57,15 +74,16 @@ PluginComponent {
       implicitHeight: root.iconSize
       opacity: root.serviceReady ? 1 : 0.5
 
+      HoverHandler {
+        id: pillHover
+      }
+
       PetSprite {
         anchors.fill: parent
         form: root.serviceReady ? root.petService.form : "egg"
         anim: root.serviceReady ? root.petService.stateAnim : "idle"
-        frameMs: root.serviceReady
-          && root.petService.mood !== "happy" && root.petService.mood !== "egg"
-          && root.petService.mood !== "sleeping"
-          ? 350 : 900
-        playing: root.surfaceLive
+        frameMs: root.needCritical ? 350 : 600
+        playing: root.surfaceLive && (pillHover.hovered || root.popoutOpen || criticalBurstTimer.running)
         tint: Theme.widgetTextColor
       }
     }
@@ -74,6 +92,8 @@ PluginComponent {
   popoutContent: Component {
     DuxagotchiPanel {
       petService: root.petService
+      Component.onCompleted: root.popoutOpen = true
+      Component.onDestruction: root.popoutOpen = false
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "id": "duxagotchi",
   "name": "Duxagotchi",
-  "description": "It's a 1-bit desktop pet in your bar: feed it, scrub it, cuddle it, and let it roam and climb your windows.",
+  "description": "A 1-bit desktop pet in your bar: feed, scrub, cuddle, and let it roam your desktop (window climbing is MangoWM-only; other compositors walk the screen floor). On Arch Linux, runs checkupdates (downloading repo databases from configured mirrors) and pacman -Qdtq every 30 minutes for pending-update and orphan effects.",
   "version": "0.1.0",
   "author": "SLcode777 (DMS port)",
   "type": "composite",

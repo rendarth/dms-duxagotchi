@@ -4,6 +4,7 @@ import QtQuick.Shapes
 import Quickshell
 import Quickshell.Wayland
 import qs.Common
+import qs.DCommon.Widgets
 import qs.Services
 
 // The pet's playground: a transparent full-screen overlay where it wanders the
@@ -323,7 +324,7 @@ PanelWindow {
   Timer {
     id: physics
     interval: 40
-    running: root.visible
+    running: root.visible && (root.action === "walk" || root.action === "climb" || root.action === "fall" || root.action === "beamup")
     repeat: true
     onTriggered: {
       var dt = interval / 1000
@@ -479,10 +480,10 @@ PanelWindow {
     interval: 250
     onTriggered: root.rebuildPlatforms()
   }
-  // Fallback sweep for anything the event filter misses.
+  // Fallback sweep for anything the event filter misses (MangoWM only).
   Timer {
     interval: 7000
-    running: root.visible
+    running: root.visible && MangoService.available
     repeat: true
     onTriggered: refreshDebounce.restart()
   }
@@ -779,11 +780,11 @@ PanelWindow {
     }
   }
 
-  Text {
+  StyledText {
     text: "z z Z"
     visible: root.petService && root.petService.sleeping
     color: Theme.surfaceText
-    font.pixelSize: Math.max(11, root.spriteSize / 3)
+    font.pixelSize: Theme.fontSizeSmall
     x: root.petX + root.spriteSize
     y: root.petY - root.spriteSize - height / 2
 
@@ -797,11 +798,11 @@ PanelWindow {
 
   // A small thank-you heart when petted. The overlay is full-screen now, so
   // it has all the headroom it wants.
-  Text {
+  StyledText {
     id: heart
     text: "♥"
     color: Theme.primary
-    font.pixelSize: Math.max(12, root.spriteSize / 3)
+    font.pixelSize: Theme.fontSizeMedium
     x: root.petX + root.spriteSize / 2 - width / 2
     opacity: 0
 

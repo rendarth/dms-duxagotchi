@@ -174,7 +174,7 @@ PopoutComponent {
     Column {
       id: contentColumn
       width: parent.width
-      spacing: 12
+      spacing: Theme.spacingM
 
       // --- the pet ---------------------------------------------------------
 
@@ -182,12 +182,12 @@ PopoutComponent {
         id: petRoom
         width: parent.width
         height: root.petRoomHeight
-        radius: Theme.cornerRadius > 0 ? 10 : 0
+        radius: Theme.cornerRadius
         color: Qt.alpha(Theme.primary, 0.08)
         border.width: 1
         border.color: Qt.alpha(Theme.primary, 0.25)
 
-        Text {
+        StyledText {
           anchors.centerIn: parent
           visible: root.petIsOut
           text: "Out playing…"
@@ -476,11 +476,11 @@ PopoutComponent {
           id: sparkles
           model: 4
 
-          Text {
+          StyledText {
             id: sparkleItem
             text: "✦"
             color: Theme.primary
-            font.pixelSize: 18
+            font.pixelSize: Theme.fontSizeLarge
             opacity: 0
 
             function pop(cx, cy) {
@@ -509,13 +509,13 @@ PopoutComponent {
         }
 
         // Same recipe as the roaming view: three letters and a slow pulse.
-        Text {
+        StyledText {
           id: panelZzz
           visible: !root.petIsOut && !root.exiting && !root.entering && root.ready
             && root.petService.sleeping
           text: "z z Z"
           color: Theme.primary
-          font.pixelSize: 16
+          font.pixelSize: Theme.fontSizeMedium
           anchors.left: bigPet.right
           anchors.leftMargin: -6
           anchors.bottom: bigPet.top
@@ -572,11 +572,11 @@ PopoutComponent {
           }
         }
 
-        Text {
+        StyledText {
           id: panelHeart
           text: "♥"
           color: Theme.primary
-          font.pixelSize: 20
+          font.pixelSize: Theme.fontSizeLarge
           anchors.horizontalCenter: parent.horizontalCenter
           anchors.verticalCenter: parent.verticalCenter
           opacity: 0
@@ -603,7 +603,7 @@ PopoutComponent {
         width: parent.width
         height: Math.max(moodText.implicitHeight, settingsButton.height)
 
-        Text {
+        StyledText {
           id: moodText
           width: parent.width
           anchors.verticalCenter: parent.verticalCenter
@@ -631,7 +631,7 @@ PopoutComponent {
         }
       }
 
-      Text {
+      StyledText {
         width: parent.width
         visible: !settingsControl.open
         horizontalAlignment: Text.AlignHCenter
@@ -670,7 +670,7 @@ PopoutComponent {
 
       Column {
         width: parent.width
-        spacing: 8
+        spacing: Theme.spacingS
         visible: !settingsControl.open
 
         Repeater {
@@ -683,16 +683,16 @@ PopoutComponent {
             id: needRow
             required property var modelData
             width: parent.width
-            spacing: 10
+            spacing: Theme.spacingM
 
             readonly property real actionSlot: 104
 
             Column {
               width: needRow.width - needRow.actionSlot - needRow.spacing
-              spacing: 3
+              spacing: Theme.spacingXS
               anchors.verticalCenter: parent.verticalCenter
 
-              Text {
+              StyledText {
                 text: needRow.modelData.label
                 color: root.foreground
                 font.family: root.fontFamily
@@ -717,7 +717,7 @@ PopoutComponent {
                 }
               }
 
-              Text {
+              StyledText {
                 text: needRow.modelData.hint
                 color: Qt.alpha(root.foreground, 0.6)
                 font.family: root.fontFamily
@@ -757,13 +757,13 @@ PopoutComponent {
       Column {
         id: settingsControl
         width: parent.width
-        spacing: 8
+        spacing: Theme.spacingS
         visible: open
         property bool open: false
         readonly property real volume: root.ready ? root.petService.soundVolume : 0.5
 
         Row {
-          spacing: 8
+          spacing: Theme.spacingS
           anchors.horizontalCenter: parent.horizontalCenter
 
           DButton {
@@ -796,7 +796,7 @@ PopoutComponent {
             }
           }
 
-          Text {
+          StyledText {
             anchors.verticalCenter: parent.verticalCenter
             width: 36
             horizontalAlignment: Text.AlignRight
@@ -808,13 +808,13 @@ PopoutComponent {
         }
 
         Row {
-          spacing: 8
+          spacing: Theme.spacingS
           anchors.horizontalCenter: parent.horizontalCenter
           // On a single screen every choice lands in the same place — don't
           // show a setting that cannot do anything.
           visible: Quickshell.screens.length > 1
 
-          Text {
+          StyledText {
             anchors.verticalCenter: parent.verticalCenter
             text: "Roam screen"
             color: Qt.alpha(root.foreground, 0.7)
@@ -937,9 +937,9 @@ PopoutComponent {
       Column {
         anchors.centerIn: parent
         width: parent.width - 32
-        spacing: 12
+        spacing: Theme.spacingM
 
-        Text {
+        StyledText {
           width: parent.width
           text: "Let your companion go?"
           color: root.foreground
@@ -949,7 +949,7 @@ PopoutComponent {
           wrapMode: Text.Wrap
         }
 
-        Text {
+        StyledText {
           width: parent.width
           text: "It will head out into the big wide world, and a new egg will appear."
           color: Qt.alpha(root.foreground, 0.7)
@@ -961,7 +961,7 @@ PopoutComponent {
 
         Row {
           anchors.horizontalCenter: parent.horizontalCenter
-          spacing: 8
+          spacing: Theme.spacingS
 
           DButton {
             text: "Cancel"

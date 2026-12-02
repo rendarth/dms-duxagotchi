@@ -1,10 +1,12 @@
-# Omagotchi credits
+# Duxagotchi credits
+
+Duxagotchi is a DankMaterialShell (DMS) port of Omagotchi by SLcode777.
 
 ## Sound effects
 
 All clips in `sounds/` come from [freesound.org](https://freesound.org) and
 are used under their Creative Commons licenses, listed below. Each file is
-named after the pet event it plays for (see `eventSounds` in `Service.qml`),
+named after the pet event it plays for (see `eventSounds` in `DuxagotchiDaemon.qml`),
 so a sound can be swapped without touching code.
 
 | File | Event | Source |
