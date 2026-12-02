@@ -1,4 +1,4 @@
-# Omagotchi
+# Duxagotchi
 
 A 1-bit desktop pet for [Omarchy](https://omarchy.org), in the spirit of the
 1997 originals. It hatches in your bar, grows up in a little room, and once it
@@ -6,7 +6,7 @@ is old enough it goes out to roam your screen and climb your windows. Feed it,
 scrub it, cuddle it, let it play — and one day, let it go.
 
 <p align="center">
-  <img src="preview.png" width="410" alt="The Omagotchi panel: an egg warming under a desk lamp, its five need gauges and the care buttons">
+  <img src="preview.png" width="410" alt="The Duxagotchi panel: an egg warming under a desk lamp, its five need gauges and the care buttons">
 </p>
 
 ## Needs
@@ -64,7 +64,7 @@ it is tiring — an exhausted pet naps on the spot, wherever it is.
 On a multi-monitor setup the pet goes out on the screen you click
 **Go play** on. To pin it to one output instead, pick a screen in the
 panel's settings (the cogwheel next to the mood line), or set `roamScreen`
-in `~/.local/state/omarchy/omagotchi-settings.json` to the output you want,
+in `~/.local/state/omarchy/duxagotchi-settings.json` to the output you want,
 spelled the way `hyprctl monitors` prints it:
 
 ```json
@@ -101,19 +101,19 @@ slider for them (0 mutes; see [CREDITS.md](CREDITS.md) for sources).
 Standard Omarchy plugin install:
 
 ```bash
-omarchy plugin add https://github.com/SLcode777/omagotchi --enable
+omarchy plugin add https://github.com/SLcode777/duxagotchi --enable
 ```
 
 ## Remove
 
 ```bash
-omarchy plugin remove slcode777.omagotchi
+omarchy plugin remove slcode777.duxagotchi
 ```
 
 State files (safe to delete) live at:
 
-- `~/.local/state/omarchy/omagotchi-settings.json`
-- `~/.local/state/omarchy/omagotchi-state.json`
+- `~/.local/state/omarchy/duxagotchi-settings.json`
+- `~/.local/state/omarchy/duxagotchi-state.json`
 
 If the state file turns out unreadable (corrupt, or over 64 KiB), the plugin
 warns you with a notification and starts over with a fresh egg.
@@ -147,8 +147,8 @@ does. No credentials, no daemons, no sudoers rules.
 ### Gotchi as a newborn and as a child
 
 <p align="center">
-  <img src="preview2.png" width="410" alt="The Omagotchi panel: an egg warming under a desk lamp, its five need gauges and the care buttons">
-  <img src="preview3.png" width="410" alt="The Omagotchi panel: an egg warming under a desk lamp, its five need gauges and the care buttons">
+  <img src="preview2.png" width="410" alt="The Duxagotchi panel: an egg warming under a desk lamp, its five need gauges and the care buttons">
+  <img src="preview3.png" width="410" alt="The Duxagotchi panel: an egg warming under a desk lamp, its five need gauges and the care buttons">
 </p>
 
 I won't show much more so you can have some surprises. Its teen "bedroom" will surprise you for sure 🤘 (and so will its look if you don't take much care of it while its still a child ^^)
@@ -156,7 +156,7 @@ I won't show much more so you can have some surprises. Its teen "bedroom" will s
 ### Gotchi happily assisting me while I'm developping it
 
 <p align="center">
-  <img src="preview4.png" width="410" alt="The Omagotchi panel: an egg warming under a desk lamp, its five need gauges and the care buttons">
+  <img src="preview4.png" width="410" alt="The Duxagotchi panel: an egg warming under a desk lamp, its five need gauges and the care buttons">
 </p>
 
 

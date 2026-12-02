@@ -242,7 +242,7 @@ PluginComponent {
     case "lonely": return "Lonely — pet me!"
     case "meh": return "Doing okay"
     case "happy": return "Happy!"
-    default: return "Omagotchi"
+    default: return "Duxagotchi"
     }
   }
 
@@ -325,7 +325,7 @@ PluginComponent {
     careCount = 0
     flushPet()
     playSound(nextStage === "baby" ? "hatch" : "evolve")
-    notify("Omagotchi", message)
+    notify("Duxagotchi", message)
   }
 
   // --- sounds ----------------------------------------------------------------
@@ -369,7 +369,7 @@ PluginComponent {
   }
 
   function notify(title, body) {
-    Quickshell.execDetached(["dms", "notify", "-a", "omagotchi", "-u", "normal",
+    Quickshell.execDetached(["dms", "notify", "-a", "duxagotchi", "-u", "normal",
       title, body])
   }
 
@@ -452,7 +452,7 @@ PluginComponent {
     // "out playing" state.
     updateSettings({ roamEnabled: false })
     flushPet()
-    notify("Omagotchi", "Your companion said goodbye and walked off into the world… a new egg appeared! (Gen " + generation + ")")
+    notify("Duxagotchi", "Your companion said goodbye and walked off into the world… a new egg appeared! (Gen " + generation + ")")
   }
 
   // A deliberate wake-up — petting, grabbing, or sending it out — unlike
@@ -516,7 +516,7 @@ PluginComponent {
   // --- persistence -----------------------------------------------------------
 
   // Pet state lives in the shell's plugin state store
-  // (~/.local/state/dms/plugins/omagotchi_state.json), so it is written
+  // (~/.local/state/dms/plugins/duxagotchi_state.json), so it is written
   // atomically and debounced by the shell rather than by a private file view.
   function flushPet() {
     if (!pluginService || !pluginId) return
@@ -592,8 +592,8 @@ PluginComponent {
 
     initialized = true
     if (problem !== "") {
-      console.warn("omagotchi: save state " + problem + " — starting over")
-      notify("Omagotchi couldn't read its save file",
+      console.warn("duxagotchi: save state " + problem + " — starting over")
+      notify("Duxagotchi couldn't read its save file",
              "It was corrupt, so a fresh egg takes over.")
     }
     if (hatch) flushPet()
@@ -695,7 +695,7 @@ PluginComponent {
   // --- IPC -------------------------------------------------------------------
 
   IpcHandler {
-    target: "omagotchi"
+    target: "duxagotchi"
 
     function toggle(): void {
       if (root.initialized) root.setRoamEnabled(!root.roamEnabled)

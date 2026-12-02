@@ -60,7 +60,7 @@ PanelWindow {
   color: "transparent"
   exclusionMode: ExclusionMode.Ignore
   WlrLayershell.layer: WlrLayer.Top
-  WlrLayershell.namespace: "omagotchi"
+  WlrLayershell.namespace: "duxagotchi"
   // Click-through everywhere except the pet — except mid-press, where the
   // whole window catches input, so a cursor outrunning the sprite cannot leave
   // the input region and freeze the drag midair.

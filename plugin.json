@@ -1,16 +1,16 @@
 {
-  "id": "omagotchi",
-  "name": "Omagotchi",
+  "id": "duxagotchi",
+  "name": "Duxagotchi",
   "description": "It's a 1-bit desktop pet in your bar: feed it, scrub it, cuddle it, and let it roam and climb your windows.",
   "version": "0.1.0",
   "author": "SLcode777 (DMS port)",
   "type": "composite",
   "capabilities": ["daemon", "dankbar-widget"],
   "components": {
-    "daemon": "./OmagotchiDaemon.qml",
-    "widget": "./OmagotchiWidget.qml"
+    "daemon": "./DuxagotchiDaemon.qml",
+    "widget": "./DuxagotchiWidget.qml"
   },
-  "settings": "./OmagotchiSettings.qml",
+  "settings": "./DuxagotchiSettings.qml",
   "icon": "pets",
   "requires_dms": ">=2.1.0",
   "dependencies": ["pw-play"],

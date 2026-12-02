@@ -6,11 +6,11 @@ import qs.Modules.Plugins
 
 PluginSettings {
   id: root
-  pluginId: "omagotchi"
+  pluginId: "duxagotchi"
 
   StyledText {
     width: parent.width
-    text: "Omagotchi"
+    text: "Duxagotchi"
     font.pixelSize: Theme.fontSizeLarge
     font.weight: Theme.fontWeightMedium
     color: Theme.surfaceText

@@ -13,7 +13,7 @@ import qs.Modules.Plugins
 PluginComponent {
   id: root
 
-  layerNamespacePlugin: "omagotchi"
+  layerNamespacePlugin: "duxagotchi"
 
   readonly property var petService: {
     if (!pluginService || !pluginId) return null
@@ -72,7 +72,7 @@ PluginComponent {
   }
 
   popoutContent: Component {
-    OmagotchiPanel {
+    DuxagotchiPanel {
       petService: root.petService
     }
   }
