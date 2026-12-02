@@ -41,8 +41,7 @@ PluginComponent {
     return Math.max(0, Math.min(1, v / 100))
   }
 
-  // Alias kept for the views, which were written against the Omarchy service's
-  // single `settings` object. Reassigned wholesale by PluginComponent whenever
+  // Alias kept for the views. Reassigned wholesale by PluginComponent whenever
   // anything is saved, so bindings into it stay live.
   readonly property var settings: pluginData
 
